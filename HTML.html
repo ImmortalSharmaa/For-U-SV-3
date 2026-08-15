@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For You 💜</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            background: linear-gradient(135deg, #eee4ff, #f7eaff, #e9ddff);
+            color: #4b2e69;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 650px;
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page {
+            width: 100%;
+            text-align: center;
+            padding: 35px 25px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #542d75;
+        }
+
+        h2 {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            color: #5d3977;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .intro-text {
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.6;
+            margin: 25px 0 35px;
+        }
+
+        .question-number {
+            font-size: 16px;
+            margin-bottom: 15px;
+            opacity: 0.75;
+        }
+
+        .question {
+            font-size: 25px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        button {
+            border: none;
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-family: inherit;
+            cursor: pointer;
+            color: #4b2e69;
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 5px 15px rgba(80, 45, 110, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(80, 45, 110, 0.18);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .answer-box {
+            width: 100%;
+            max-width: 500px;
+            min-height: 150px;
+            padding: 18px;
+            border: 2px solid rgba(84, 45, 117, 0.2);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.7);
+            color: #4b2e69;
+            font-family: inherit;
+            font-size: 17px;
+            outline: none;
+            resize: none;
+        }
+
+        .answer-box:focus {
+            border-color: #8d61ad;
+            box-shadow: 0 0 12px rgba(141, 97, 173, 0.2);
+        }
+
+        .navigation {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .nav-button {
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+
+        .progress {
+            margin-top: 35px;
+            font-size: 22px;
+            letter-spacing: 5px;
+            color: #76518f;
+        }
+
+        .success-options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 400px;
+            margin: 30px auto;
+        }
+
+        .you-option {
+            background: #ffffff;
+            font-weight: bold;
+            color: #673b83;
+            animation: popIn 0.4s ease forwards;
+        }
+
+        .heart {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .final-message {
+            font-size: 21px;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                min-height: 90vh;
+            }
+
+            .page {
+                padding: 25px 15px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .intro-text {
+                font-size: 19px;
+            }
+
+            .question {
+                font-size: 22px;
+            }
+
+            button {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ========================= -->
+    <!-- FIRST PAGE -->
+    <!-- ========================= -->
+
+    <div id="introPage" class="page">
+
+        <div class="heart">💜</div>
+
+        <h1>HEYYYYYY!!!!, HOW U DOING???</h1>
+
+        <p class="intro-text">
+            YOU KNOW WHO IS THE BEST PERSON I WILL MEET IN MY LIFE IS
+        </p>
+
+        <div class="options">
+
+            <button onclick="chooseAnswer(1)">
+                A person who understands me
+            </button>
+
+            <button onclick="chooseAnswer(2)">
+                Someone who always makes me smile
+            </button>
+
+            <button onclick="chooseAnswer(3)">
+                Someone who knows me really well
+            </button>
+
+            <button onclick="chooseAnswer(4)">
+                Someone very special
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- ANSWER REVEAL PAGE -->
+    <!-- ========================= -->
+
+    <div id="revealPage" class="page hidden">
+
+        <div class="heart">😭💜</div>
+
+        <h1>HAHAHAHA NICE TRY</h1>
+
+        <h2>
+            YOU KNOW THE ANSWER ALREADY.
+        </h2>
+
+        <div class="success-options">
+
+            <button class="you-option">YOU ❤️</button>
+            <button class="you-option">YOU ❤️</button>
+            <button class="you-option">YOU ❤️</button>
+            <button class="you-option">YOU ❤️</button>
+
+        </div>
+
+        <button onclick="startQuestions()">
+            Okay okay... continue →
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- QUESTION PAGE -->
+    <!-- ========================= -->
+
+    <div id="questionPage" class="page hidden">
+
+        <div class="question-number" id="questionNumber">
+            Question 1 of 7
+        </div>
+
+        <div class="question" id="questionText">
+        </div>
+
+        <textarea
+            id="answer"
+            class="answer-box"
+            placeholder="Write whatever comes to your mind..."
+        ></textarea>
+
+        <div class="navigation">
+
+            <button
+                id="backButton"
+                class="nav-button"
+                onclick="previousQuestion()">
+                ← Back
+            </button>
+
+            <button
+                id="nextButton"
+                class="nav-button"
+                onclick="nextQuestion()">
+                Next →
+            </button>
+
+        </div>
+
+        <div class="progress" id="progress">
+            ● ○ ○ ○ ○ ○ ○
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- FINAL PAGE -->
+    <!-- ========================= -->
+
+    <div id="finalPage" class="page hidden">
+
+        <div class="heart">💜</div>
+
+        <h1>THAT'S IT!!!</h1>
+
+        <p class="final-message">
+            Thank you for answering all of that.
+            <br><br>
+            I actually wanted to know more about
+            <b>you</b>.
+            <br><br>
+            And honestly...
+            <br>
+            I'm really glad you stayed till the end. :)
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    /* ==========================================
+       QUESTIONS
+    ========================================== */
+
+    const questions = [
+
+        "How do you want to be treated?",
+
+        "If you had ₹500 right now, where would you spend it?",
+
+        "What's your favourite food?",
+
+        "What's your favourite colour?",
+
+        "If you had infinite money but could travel to only ONE place, where would you go?",
+
+        "What's one thing you genuinely love about me?",
+
+        "What's one thing you think I should change or stop doing?"
+
+    ];
+
+
+    /* ==========================================
+       VARIABLES
+    ========================================== */
+
+    let currentQuestion = 0;
+
+    let answers = new Array(questions.length).fill("");
+
+
+    /* ==========================================
+       FIRST PAGE → REVEAL
+    ========================================== */
+
+    function chooseAnswer(option) {
+
+        document.getElementById("introPage").classList.add("hidden");
+
+        document.getElementById("revealPage").classList.remove("hidden");
+
+    }
+
+
+    /* ==========================================
+       START QUESTIONS
+    ========================================== */
+
+    function startQuestions() {
+
+        document.getElementById("revealPage").classList.add("hidden");
+
+        document.getElementById("questionPage").classList.remove("hidden");
+
+        currentQuestion = 0;
+
+        showQuestion();
+
+    }
+
+
+    /* ==========================================
+       SHOW QUESTION
+    ========================================== */
+
+    function showQuestion() {
+
+        document.getElementById("questionNumber").innerText =
+            "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+        document.getElementById("questionText").innerText =
+            questions[currentQuestion];
+
+        document.getElementById("answer").value =
+            answers[currentQuestion];
+
+        updateProgress();
+
+
+        /* Back button */
+
+        if (currentQuestion === 0) {
+
+            document.getElementById("backButton").style.display = "none";
+
+        } else {
+
+            document.getElementById("backButton").style.display = "inline-block";
+
+        }
+
+
+        /* Next button */
+
+        if (currentQuestion === questions.length - 1) {
+
+            document.getElementById("nextButton").innerText =
+                "Finish 💜";
+
+        } else {
+
+            document.getElementById("nextButton").innerText =
+                "Next →";
+
+        }
+
+    }
+
+
+    /* ==========================================
+       SAVE ANSWER
+    ========================================== */
+
+    function saveAnswer() {
+
+        answers[currentQuestion] =
+            document.getElementById("answer").value;
+
+    }
+
+
+    /* ==========================================
+       NEXT QUESTION
+    ========================================== */
+
+    function nextQuestion() {
+
+        saveAnswer();
+
+        if (currentQuestion < questions.length - 1) {
+
+            currentQuestion++;
+
+            showQuestion();
+
+        } else {
+
+            showFinalPage();
+
+        }
+
+    }
+
+
+    /* ==========================================
+       PREVIOUS QUESTION
+    ========================================== */
+
+    function previousQuestion() {
+
+        saveAnswer();
+
+        if (currentQuestion > 0) {
+
+            currentQuestion--;
+
+            showQuestion();
+
+        }
+
+    }
+
+
+    /* ==========================================
+       PROGRESS INDICATOR
+    ========================================== */
+
+    function updateProgress() {
+
+        let progress = "";
+
+        for (let i = 0; i < questions.length; i++) {
+
+            if (i === currentQuestion) {
+
+                progress += "● ";
+
+            } else {
+
+                progress += "○ ";
+
+            }
+
+        }
+
+        document.getElementById("progress").innerText =
+            progress.trim();
+
+    }
+
+
+    /* ==========================================
+       FINAL PAGE
+    ========================================== */
+
+    function showFinalPage() {
+
+        document.getElementById("questionPage").classList.add("hidden");
+
+        document.getElementById("finalPage").classList.remove("hidden");
+
+    }
+
+</script>
+
+</body>
+</html>
